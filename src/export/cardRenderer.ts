@@ -71,7 +71,7 @@ export async function renderCard(s: Summary, r: Results, i: I18n, o: CardOptions
   c.lang = i.lang; const align = () => { g.direction = i.dir; g.textAlign = rtl ? 'right' : 'left'; };
   g.fillStyle = C.bg; g.fillRect(0, 0, S, S);
   g.fillStyle = C.green; g.fillRect(0, 0, S, 118);
-  g.fillStyle = C.bg; g.font = `700 36px ${SANS}`; align(); g.fillText('Statistically Spiritual', X, 72);
+  g.fillStyle = C.bg; g.font = `700 36px ${SANS}`; align(); g.fillText('Trust Me, It’s Math', X, 72);
   g.fillStyle = C.soft; let y = fit(g, s.title, X, 158, W, 48, 600, 36, 1.2);
   if (o.showName && s.name) { g.fillStyle = C.ink; y = fit(g, s.name, X, y + 4, W, 80, 600, 36, 1.2); }
   g.fillStyle = C.ink; y = fit(g, s.value, X, y + 20, W, 160, 800, tall ? 104 : 132, tall ? 1.35 : 1.06);

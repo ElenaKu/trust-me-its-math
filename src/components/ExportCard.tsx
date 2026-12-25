@@ -13,7 +13,7 @@ export function ExportCard({ input, r, id, p, friend }: { input: UserInput; r: R
     renderCard(sum, r, i, { showName, showChart }, duo).then(async c => { const b = await toBlob(c); if (live) { setImg(c.toDataURL()); setBlob(b); } }).catch(() => live && setMsg('cardFail'));
     return () => { live = false; };
   }, [sum, r, i, duo, showName, showChart]);
-  const file = `statistically-spiritual-${id}.png`, shareData = blob && { files: [new File([blob], file, { type: 'image/png' })] };
+  const file = `trust-me-its-math-${id}.png`, shareData = blob && { files: [new File([blob], file, { type: 'image/png' })] };
   const canShare = import.meta.env.MODE !== 'embed' && !!shareData && !!navigator.canShare?.(shareData);
   const save = async () => { try { await saveBlob(blob!, file); setMsg('cardDone'); } catch { setMsg('cardFail'); } };
   return <section className="export" aria-label={t('ui.cardTitle')}>

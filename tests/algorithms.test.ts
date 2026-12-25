@@ -73,7 +73,7 @@ describe('monte carlo', () => {
 describe('fingerprint', () => {
   it('hashes predictably', async () => {
     expect(await sha256('abc')).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
-    expect(fingerprintInput({ birthDate: '2000-01-01', name: '  Jose\u0301 ' })).toBe('statistically-spiritual:v1|2000-01-01|Jos\u00e9');
+    expect(fingerprintInput({ birthDate: '2000-01-01', name: '  Jose\u0301 ' })).toBe('trust-me-its-math:v1|2000-01-01|Jos\u00e9');
     expect((await calculateFingerprint({ birthDate: '2000-01-01' })).metrics.hash).toMatch(/^[0-9a-f]{64}$/);
   });
 });

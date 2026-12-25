@@ -13,11 +13,11 @@ function write(path, lang, route) {
   const d = JSON.parse(readFileSync(`src/i18n/${lang}.json`, 'utf8')), u = d.ui;
   const list = Object.entries(d.algo).map(([id, a]) => `<h2>${esc(a.name)}</h2><p>${esc(a.short)} ${esc(d.math[id])}</p>`).join('');
   const [title, desc, body] = {
-    '': [`Statistically Spiritual: ${u.heroSub}`, `${u.heroTitle} ${u.catalogSub} ${u.privacyLine}`, `<h1>${esc(u.heroTitle)}</h1><p>${esc(u.heroSub)}</p>${list}`],
-    'algorithms/': [`${u.catalogTitle} | Statistically Spiritual`, Object.values(d.algo).map(a => a.name).join(', ') + '. ' + u.catalogSub, `<h1>${esc(u.catalogTitle)}</h1>${list}`],
-    'about/': [`${u.navAbout} | Statistically Spiritual`, `${u.aboutTitle} ${d.about.p4}`, `<h1>${esc(u.aboutTitle)}</h1>${Object.values(d.about).map(v => `<p>${esc(v)}</p>`).join('')}`],
+    '': [`Trust Me, It’s Math: ${u.heroSub}`, `${u.heroTitle} ${u.catalogSub} ${u.privacyLine}`, `<h1>${esc(u.heroTitle)}</h1><p>${esc(u.heroSub)}</p>${list}`],
+    'algorithms/': [`${u.catalogTitle} | Trust Me, It’s Math`, Object.values(d.algo).map(a => a.name).join(', ') + '. ' + u.catalogSub, `<h1>${esc(u.catalogTitle)}</h1>${list}`],
+    'about/': [`${u.navAbout} | Trust Me, It’s Math`, `${u.aboutTitle} ${d.about.p4}`, `<h1>${esc(u.aboutTitle)}</h1>${Object.values(d.about).map(v => `<p>${esc(v)}</p>`).join('')}`],
   }[route];
-  const nav = `<p><a href="${root}/${lang}/">Statistically Spiritual</a> <a href="${root}/${lang}/algorithms/">${esc(u.navAlgorithms)}</a> <a href="${root}/${lang}/about/">${esc(u.navAbout)}</a></p><p>${langLinks}</p>`;
+  const nav = `<p><a href="${root}/${lang}/">Trust Me, It’s Math</a> <a href="${root}/${lang}/algorithms/">${esc(u.navAlgorithms)}</a> <a href="${root}/${lang}/about/">${esc(u.navAbout)}</a></p><p>${langLinks}</p>`;
   let h = base.replace('<html lang="en">', `<html lang="${lang}"${lang === 'ar' ? ' dir="rtl"' : ''}>`).replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(desc)).replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(title)).replace(/(<meta property="og:description" content=")[^"]*/, (_, a) => a + esc(u.heroTitle))
     .replace('<meta charset="utf-8">', m => `${m}\n<meta http-equiv="Content-Security-Policy" content="${csp}">`)

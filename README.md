@@ -1,6 +1,6 @@
-# Statistically Spiritual
+# Trust Me, It’s Math
 
-**Open the site: https://elenaku.github.io/statistically-spiritual/**
+**Open the site: https://elenaku.github.io/trust-me-its-math/**
 
 A parody of numerology and personality tests: five real algorithms applied to a date of birth. Static site, ten languages, no backend.
 
@@ -21,7 +21,7 @@ After choosing a domain, build with it to add canonical links, hreflang links an
 
 The live site is the `gh-pages` branch, which holds only the built files. To update it after a change:
 
-    SITE_URL=https://elenaku.github.io/statistically-spiritual npm run build
+    SITE_URL=https://elenaku.github.io/trust-me-its-math npm run build
     npx gh-pages -d dist --dotfiles
 
 ## Other hosting
