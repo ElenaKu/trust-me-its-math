@@ -1,10 +1,11 @@
 import type { Results } from '../algorithms';
 import type { DuoResult } from '../algorithms/duo';
 import type { I18n } from '../i18n';
-import type { Summary, View } from '../content/summary';
+import { SITE, type Summary, type View } from '../content/summary';
 import { C, HEX16 } from './palette';
 export interface CardOptions { showName: boolean; showChart: boolean }
-const S = 1080, M = 84, W = S - 2 * M;
+const S = 1080, M = 112, W = S - 2 * M;
+const DISPLAY = '"Fraunces Variable", "Literata Variable", "Inter Variable", system-ui, sans-serif';
 const SANS = '"Inter Variable", system-ui, sans-serif', MONO = '"IBM Plex Mono", ui-monospace, monospace';
 
 function wrap(g: CanvasRenderingContext2D, text: string, width: number) {
@@ -22,9 +23,9 @@ function wrap(g: CanvasRenderingContext2D, text: string, width: number) {
   return line ? [...lines, line] : lines;
 }
 /** Shrinks the type until the whole text fits, so nothing is ever cut off. Returns the bottom y. */
-function fit(g: CanvasRenderingContext2D, text: string, x: number, y: number, w: number, h: number, weight: number, max: number, lh: number) {
+function fit(g: CanvasRenderingContext2D, text: string, x: number, y: number, w: number, h: number, weight: number, max: number, lh: number, family = SANS) {
   for (let size = max; ; size -= 2) {
-    g.font = `${weight} ${size}px ${SANS}`;
+    g.font = `${weight} ${size}px ${family}`;
     const lines = wrap(g, text, w);
     if (lines.length * size * lh <= h || size <= 16) { lines.forEach((l, i) => g.fillText(l, x, y + size * (0.95 + i * lh))); return y + lines.length * size * lh; }
   }
@@ -43,7 +44,7 @@ function detail(g: CanvasRenderingContext2D, r: Results, id: View, y: number, h:
     const max = Math.max(...v, ...(second ?? [])) || 1, step = W / v.length;
     v.forEach((q, i) => {
       const w = step * (second ? 0.36 : 0.66), x = M + i * step;
-      if (second) { g.fillStyle = '#B9C9C2'; const k = (second[i] / max) * (h - 40); g.fillRect(x, y + h - 40 - k, w, k); }
+      if (second) { g.fillStyle = C.theory; const k = (second[i] / max) * (h - 40); g.fillRect(x, y + h - 40 - k, w, k); }
       g.fillStyle = C.green; const k = (q / max) * (h - 40); g.fillRect(x + (second ? w : 0), y + h - 40 - k, w, k);
       g.fillStyle = C.soft; g.font = `400 24px ${MONO}`; g.fillText(labels[i], x, y + h - 6);
     });
@@ -64,22 +65,26 @@ function detail(g: CanvasRenderingContext2D, r: Results, id: View, y: number, h:
   if (id === 'fingerprint') { const s = h / 8; r.fingerprint.chartData.cells.forEach((c, i) => { g.fillStyle = HEX16[c]; g.fillRect(M + (i % 8) * s, y + Math.floor(i / 8) * s, s + 0.5, s + 0.5); }); }
 }
 export async function renderCard(s: Summary, r: Results, i: I18n, o: CardOptions, duo: DuoResult | null) {
-  await Promise.all([600, 700, 800].map(w => document.fonts.load(`${w} 40px "Inter Variable"`, 'AaЯя')).concat(document.fonts.load('400 24px "IBM Plex Mono"')));
+  await Promise.all([600, 700, 800].map(w => document.fonts.load(`${w} 40px "Inter Variable"`, 'AaЯя')).concat(document.fonts.load('800 40px "Fraunces Variable"', 'Aa'), document.fonts.load('800 40px "Literata Variable"', 'Яя'), document.fonts.load('400 24px "IBM Plex Mono"')));
   const c = document.createElement('canvas'); c.width = c.height = S;
   const g = c.getContext('2d')!, rtl = i.dir === 'rtl', X = rtl ? S - M : M;
   const tall = ['ar', 'hi', 'bn', 'zh'].includes(i.lang); // scripts that need more line height
   c.lang = i.lang; const align = () => { g.direction = i.dir; g.textAlign = rtl ? 'right' : 'left'; };
-  g.fillStyle = C.bg; g.fillRect(0, 0, S, S);
-  g.fillStyle = C.green; g.fillRect(0, 0, S, 118);
-  g.fillStyle = C.bg; g.font = `700 36px ${SANS}`; align(); g.fillText('Trust Me, It’s Math', X, 72);
-  g.fillStyle = C.soft; let y = fit(g, s.title, X, 158, W, 48, 600, 36, 1.2);
-  if (o.showName && s.name) { g.fillStyle = C.ink; y = fit(g, s.name, X, y + 4, W, 80, 600, 36, 1.2); }
-  g.fillStyle = C.ink; y = fit(g, s.value, X, y + 20, W, 160, 800, tall ? 104 : 132, tall ? 1.35 : 1.06);
-  g.fillStyle = C.soft; y = fit(g, s.label, X, y + 4, W, 46, 600, 34, 1.2);
-  const bottom = o.showChart ? 660 : 750;
-  g.fillStyle = C.ink; fit(g, s.text, X, y + 34, W, bottom - y - 34, 600, 54, 1.25);
-  if (o.showChart) detail(g, r, s.id, 690, 270, duo); else motif(g, 770, 190);
-  g.fillStyle = C.soft; g.font = `600 28px ${SANS}`; align(); g.fillText(i.t('ui.cardFoot'), X, 1028);
+  const box = (x: number, y: number, w: number, h: number, q: number) => { g.beginPath(); g.roundRect(x, y, w, h, q); };
+  g.fillStyle = C.lemon; g.fillRect(0, 0, S, S);
+  ([[C.pink, 980, 60, 330], [C.mint, 60, 1060, 230]] as [string, number, number, number][]).forEach(([f, x, y, q]) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); });
+  g.fillStyle = 'rgba(42,31,51,.13)'; for (let x = 16; x < S; x += 36) for (let y = 16; y < S; y += 36) { g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); }
+  g.fillStyle = C.ink; g.font = `800 44px ${SANS}`; align(); g.fillText('Trust Me, It’s Math', rtl ? S - 66 : 66, 98);
+  g.fillStyle = C.ink; box(72, 154, 960, 788, 44); g.fill();
+  g.fillStyle = '#fff'; box(56, 138, 960, 788, 44); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 8; g.stroke();
+  g.fillStyle = C.brand; let y = fit(g, s.title, X, 176, W, 48, 800, 36, 1.2);
+  if (o.showName && s.name) { g.fillStyle = C.ink; y = fit(g, s.name, X, y + 4, W, 80, 700, 36, 1.2); }
+  g.fillStyle = C.ink; y = fit(g, s.value, X, y + 14, W, 160, 800, tall ? 100 : 128, tall ? 1.35 : 1.12, DISPLAY);
+  g.fillStyle = C.soft; y = fit(g, s.label, X, y + 4, W, 46, 600, 32, 1.2);
+  const bottom = o.showChart ? 650 : 730;
+  g.fillStyle = C.ink; fit(g, s.text, X, y + 26, W, bottom - y - 26, 700, 56, tall ? 1.35 : 1.22, DISPLAY);
+  if (o.showChart) detail(g, r, s.id, 672, 226, duo); else { g.save(); box(60, 142, 952, 780, 40); g.clip(); motif(g, 744, 160); g.restore(); }
+  g.fillStyle = C.ink; g.font = `700 30px ${SANS}`; align(); g.fillText(SITE, rtl ? S - 66 : 66, 1016);
   return c;
 }
 export const toBlob = (c: HTMLCanvasElement) => new Promise<Blob>((ok, no) => c.toBlob(b => (b ? ok(b) : no(new Error('PNG failed'))), 'image/png'));

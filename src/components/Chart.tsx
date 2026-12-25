@@ -38,8 +38,8 @@ export function LineChart(p: Base & { series: Series[]; x: [number, number]; y: 
     {yt.map((v, i) => <g key={i}><line x1={L} x2={w - R} y1={sy(v)} y2={sy(v)} stroke={C.line} /><text x={L - 7} y={sy(v) + 4} textAnchor="end" className="tick">{lab[i]}</text></g>)}
     {xt.map((v, i) => <text key={i} x={sx(v)} y={h - B + 17} textAnchor="middle" className="tick">{num(v)}</text>)}
     {p.series.map(s => <g key={s.label}>
-      {s.line !== false && <polyline points={s.points.map(([a, b]) => `${sx(a)},${sy(b)}`).join(' ')} fill="none" stroke={s.color} strokeWidth={2.5} strokeDasharray={s.dash} strokeLinejoin="round" />}
-      {s.dots && s.points.map(([a, b], i) => <circle key={i} cx={sx(a)} cy={sy(b)} r={4.5} fill={s.color} stroke={C.bg} strokeWidth={1.5} />)}</g>)}
+      {s.line !== false && <polyline points={s.points.map(([a, b]) => `${sx(a)},${sy(b)}`).join(' ')} fill="none" stroke={s.color} strokeWidth={3.5} strokeDasharray={s.dash} strokeLinejoin="round" />}
+      {s.dots && s.points.map(([a, b], i) => <circle key={i} cx={sx(a)} cy={sy(b)} r={4.5} fill={s.color} stroke={C.ink} strokeWidth={1.8} />)}</g>)}
   </Frame>;
 }
 export function BarChart(p: Base & { labels: string[]; sets: { label: string; color: string; values: number[] }[]; yMax: number; muted?: (i: number) => boolean; highlight?: number | null; digits?: number }) {
@@ -49,7 +49,7 @@ export function BarChart(p: Base & { labels: string[]; sets: { label: string; co
     {yt.map(v => <g key={v}><line x1={L} x2={w - R} y1={sy(v)} y2={sy(v)} stroke={C.line} /><text x={L - 7} y={sy(v) + 4} textAnchor="end" className="tick">{num(v)}</text></g>)}
     {p.labels.map((l, i) => { const cx = L + step * (i + 0.5); return <g key={i}>
       {p.sets.map((s, j) => { const v = s.values[i], x = cx + (j - p.sets.length / 2) * bw; return <g key={j} opacity={p.muted?.(i) ? 0.22 : 1}>
-        <rect x={x + 1} width={Math.max(2, bw - 2)} y={sy(v)} height={Math.max(0, h - B - sy(v))} fill={p.highlight === i ? C.terra : s.color} />
+        <rect x={x + 1} width={Math.max(2, bw - 2)} y={sy(v)} height={Math.max(0, h - B - sy(v))} fill={p.highlight === i ? C.terra : s.color} stroke={C.ink} strokeWidth={1.5} />
         {v > 1e-9 && step > 30 && <text x={x + bw / 2} y={sy(v) - 5} textAnchor="middle" className="val">{num(v, p.digits ?? 1)}</text>}</g>; })}
       <text x={cx} y={h - B + 17} textAnchor="middle" className="tick">{l}</text></g>; })}
   </Frame>;

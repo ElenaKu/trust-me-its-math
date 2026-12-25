@@ -40,6 +40,10 @@ Each result has a main joke (60, chosen by date and algorithm), a line about the
 
 `src/algorithms/duo.ts` compares two dates with Pearson’s r and picks one of 40 jokes (`pairs`). It never reports a compatibility score. The friend’s date is handled like the visitor’s: memory only.
 
+## Tone
+
+The site keeps a straight face. The only disclaimer in the main flow is the line in the footer; the About page and the math sections explain the rest.
+
 ## Decisions beyond the spec
 
 - Cards and copied text carry one joke only, because all five together would point to a single date.

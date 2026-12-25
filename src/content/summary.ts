@@ -28,4 +28,6 @@ export function summarize(input: UserInput, r: Results, id: View, p: Params, i: 
   if (id === 'duo') return friend && { id, title: i.t('duo.title'), name: [input.name || i.t('duo.you'), friend.name || i.t('duo.friend')].join(' × '), value: `r = ${i.num(calculateDuo(input, friend).r, 1)}`, label: i.t('duo.r'), text: duoJoke(input, friend, i) };
   return { id, title: id === 'full' ? i.t('ui.fullAnalysis') : i.t(`algo.${id}.name`), name: input.name ?? '', ...headline(r, id, p, i), text: joke(input, id, i) };
 }
-export const plainText = (s: Summary, i: I18n) => `Trust Me, It’s Math: ${s.title}\n${s.label}: ${s.value}\n\n${s.text}\n\n${i.t('ui.cardFoot')}`;
+/** Where a shared card leads people. Change it together with SITE_URL when the site moves. */
+export const SITE = 'elenaku.github.io/trust-me-its-math';
+export const plainText = (s: Summary) => `Trust Me, It’s Math: ${s.title}\n${s.label}: ${s.value}\n\n${s.text}\n\nhttps://${SITE}`;

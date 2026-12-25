@@ -39,9 +39,9 @@ export function AlgorithmChart({ id, r, p, compact }: { id: AlgorithmId; r: Resu
   }
   if (id === 'monte-carlo') {
     const { counts, shares } = r['monte-carlo'].chartData, max = Math.max(...shares, ...PROBS);
-    return <figure className="chart"><figcaption><b>{t('chart.outcomes')}</b><span className="legend"><span><i style={{ background: '#A9BDB5' }} />{t('chart.theory')}</span><span><i style={{ background: C.green }} />{t('chart.observed')}</span></span></figcaption>
+    return <figure className="chart"><figcaption><b>{t('chart.outcomes')}</b><span className="legend"><span><i style={{ background: C.theory }} />{t('chart.theory')}</span><span><i style={{ background: C.green }} />{t('chart.observed')}</span></span></figcaption>
       <div className="hbars">{shares.map((s, i) => <div key={i}><span>{t(`event.${i}`)}</span><span className="n">{num(s * 100, 1)}%{!compact && <small> / {num(PROBS[i] * 100)}%</small>}</span>
-        <div className="pair" aria-hidden="true"><i style={{ width: `${(PROBS[i] / max) * 100}%`, background: '#A9BDB5' }} /><i style={{ width: `${(s / max) * 100}%`, background: C.green }} /></div></div>)}</div>
+        <div className="pair" aria-hidden="true"><i style={{ width: `${(PROBS[i] / max) * 100}%`, background: C.theory }} /><i style={{ width: `${(s / max) * 100}%`, background: C.green }} /></div></div>)}</div>
       {!compact && <details><summary>{t('ui.table')}</summary><div className="scroll"><table><thead><tr><th>{t('chart.outcomes')}</th><th>{t('chart.count')}</th><th>{t('chart.observed')}</th><th>{t('chart.theory')}</th></tr></thead><tbody>{counts.map((c, i) => <tr key={i}><td>{t(`event.${i}`)}</td><td>{num(c)}</td><td>{num(shares[i] * 100)}%</td><td>{num(PROBS[i] * 100)}%</td></tr>)}<tr><th>Σ</th><td>{num(p.n)}</td><td>100%</td><td>100%</td></tr></tbody></table></div></details>}
     </figure>;
   }

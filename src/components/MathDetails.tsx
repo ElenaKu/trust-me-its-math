@@ -18,5 +18,5 @@ export function MathDetails({ id, input, r, p }: { id: AlgorithmId; input: UserI
     'monte-carlo': `"${ddmmyyyy(input.birthDate)}|monte-carlo|v1"\nseed = ${r['monte-carlo'].metrics.seed}\nN = ${p.n}`,
     fingerprint: `"${fingerprintInput(input)}"`,
   }[id];
-  return <details className="math"><summary>{t('ui.math')}</summary><p>{t(`math.${id}`)}</p><h4>{t('ui.formula')}</h4><pre>{FORMULA[id]}</pre><h4>{t('ui.input')}</h4><pre className="wrap">{raw}</pre></details>;
+  return <details className="math"><summary>{t('ui.math')}</summary><p>{t(`math.${id}`)}</p><h4>{t('ui.formula')}</h4><pre>{FORMULA[id]}</pre><h4>{t('ui.input')}</h4><pre className="wrap">{raw}</pre><p className="small">{t(`note.${id}`)}</p></details>;
 }

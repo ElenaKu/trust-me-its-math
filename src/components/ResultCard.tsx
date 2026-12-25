@@ -16,7 +16,7 @@ export function Metrics({ id, r }: { id: AlgorithmId; r: Results }) {
     'monte-carlo': [[t('metric.top'), t(`event.${m.top}`)], [t('metric.surprise'), t(`event.${m.surprise}`)], [t('metric.sims'), num(m.n)]] as [string, string][],
     fingerprint: [[t('metric.length'), t('metric.hex')], [t('metric.colors'), t('metric.of16', { n: r.fingerprint.metrics.distinct })]] as [string, string][],
   }[id];
-  return <dl className="metrics">{list.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className={v.length > 14 ? 'long' : ''}>{v}</dd></div>)}</dl>;
+  return <dl className="metrics">{list.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className={v.length > 10 ? 'long' : ''}>{v}</dd></div>)}</dl>;
 }
 function Controls({ id, p, setP, r }: { id: AlgorithmId; p: Params; setP: (p: Params) => void; r: Results }) {
   const { t, num } = useI18n();
@@ -26,21 +26,20 @@ function Controls({ id, p, setP, r }: { id: AlgorithmId; p: Params; setP: (p: Pa
   if (id === 'monte-carlo') return <fieldset className="control"><legend>{t('param.n')}</legend><div className="chips">{[100, 1000, 10000].map(n => <label key={n}><input type="radio" name="n" checked={p.n === n} onChange={() => setP({ ...p, n })} /><span>{num(n)}</span></label>)}</div><p className="small">{t('param.nHint')}</p></fieldset>;
   return null;
 }
-export function ResultCard({ input, r, id, setId, p, setP, onReset, isExample, friend, setFriend }: { friend: UserInput | null; setFriend: (f: UserInput | null) => void; input: UserInput; r: Results; id: View; setId: (v: View) => void; p: Params; setP: (p: Params) => void; onReset: () => void; isExample: boolean }) {
+export function ResultCard({ input, r, id, setId, p, setP, onReset, friend, setFriend }: { friend: UserInput | null; setFriend: (f: UserInput | null) => void; input: UserInput; r: Results; id: View; setId: (v: View) => void; p: Params; setP: (p: Params) => void; onReset: () => void; }) {
   const i = useI18n(), { t } = i, [card, setCard] = useState(false), [copied, setCopied] = useState<'' | 'ok' | 'fail'>('');
-  const sum = summarize(input, r, id, p, i, friend), text = sum ? plainText(sum, i) : '';
+  const sum = summarize(input, r, id, p, i, friend), text = sum ? plainText(sum) : '';
   const copy = async () => { try { await navigator.clipboard.writeText(text); setCopied('ok'); setTimeout(() => setCopied(''), 2500); } catch { setCopied('fail'); } };
   const next = () => { const all: View[] = [...ALGORITHMS, 'full', 'duo']; setId(all[(all.indexOf(id) + 1) % all.length]); setCopied(''); document.getElementById('result')?.scrollIntoView(); };
   return <main className="wide" id="result">
     <h1 tabIndex={-1}>{input.name ? t('ui.doneNamed', { name: i.dir === 'rtl' ? `\u2068${input.name}\u2069` : input.name }) : t('ui.done')}</h1>
-    {isExample && <p className="small">{t('ui.exampleNote')}</p>}
     <AlgorithmPicker name="result-algo" value={id} onChange={v => { setId(v); setCopied(''); }} />
     {id === 'duo' ? friend ? <DuoResultView input={input} friend={friend} onChange={() => setFriend(null)} /> : <DuoForm onFriend={setFriend} /> : id === 'full' ? <>
-      <section className="arch"><p>{t('ui.archetype')}</p><h2>{t(`arch.${archetypeKey(r)}`)}</h2><p className="say">{t(`archText.${archetypeKey(r)}`)}</p><p>{t('ui.advice')}: {advice(input, id, i)}</p><p className="small">{t('ui.archetypeNote')}</p></section>
+      <section className="arch"><p>{t('ui.archetype')}</p><h2>{t(`arch.${archetypeKey(r)}`)}</h2><p className="say">{t(`archText.${archetypeKey(r)}`)}</p><p>{t('ui.advice')}: {advice(input, id, i)}</p></section>
       <div className="fullgrid">{ALGORITHMS.map(a => <article key={a}><h3>{t(`algo.${a}.name`)}</h3><Metrics id={a} r={r} /><p className="say">{joke(input, a, i)}</p><p className="small">{verdict(input, r, a, i)}</p><AlgorithmChart id={a} r={r} p={p} compact /><button className="link" onClick={() => setId(a)}>{t('ui.open')}: {t(`algo.${a}.tab`)}</button></article>)}</div>
     </> : <div className="result">
       <section><h2>{t(`algo.${id}.name`)}</h2><Metrics id={id} r={r} />
-        <div className="verdict"><p>{t('ui.verdict')}</p><blockquote>{joke(input, id, i)}</blockquote><dl><dt>{t('ui.why')}</dt><dd>{verdict(input, r, id, i)}</dd><dt>{t('ui.advice')}</dt><dd>{advice(input, id, i)}</dd></dl></div><p className="small">{t(`note.${id}`)}</p></section>
+        <div className="verdict"><p>{t('ui.verdict')}</p><blockquote>{joke(input, id, i)}</blockquote><dl><dt>{t('ui.why')}</dt><dd>{verdict(input, r, id, i)}</dd><dt>{t('ui.advice')}</dt><dd>{advice(input, id, i)}</dd></dl></div></section>
       <section className="plots"><Controls id={id} p={p} setP={setP} r={r} /><AlgorithmChart id={id} r={r} p={p} />
         {id === 'fingerprint' && <pre className="wrap hash">{r.fingerprint.metrics.hash}</pre>}
         <MathDetails id={id} input={input} r={r} p={p} /></section></div>}

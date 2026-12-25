@@ -23,8 +23,17 @@ function useResults(input: UserInput | null, p: Params) {
 }
 function Sample() {
   const i = useI18n(), { t } = i, s = useResults(SAMPLE, DEFAULTS);
-  return <aside className="sample"><p className="small">{t('ui.exampleReport')}</p><h2>{SAMPLE.name}</h2>{s && <><AlgorithmChart id="fourier" r={s.r} p={s.p} compact /><Metrics id="fourier" r={s.r} /><blockquote>{joke(SAMPLE, 'fourier', i)}</blockquote></>}<p className="stamp">{t('ui.footer')}</p></aside>;
+  return <aside className="sample"><p className="small">{SAMPLE.name}</p>{s && <><AlgorithmChart id="fourier" r={s.r} p={s.p} compact /><blockquote>{joke(SAMPLE, 'fourier', i)}</blockquote></>}
+    <span className="sticker s1" aria-hidden="true"><b>k = 1</b></span><span className="sticker s2" aria-hidden="true">p &gt;<b>0.05</b></span></aside>;
 }
+const TICKER = [54, 3, 44, 16, 55, 30, 22, 48, 11, 40, 9, 26];
+/** Decorative strip of jokes; the list is doubled so the loop has no seam. */
+function Ticker() {
+  const { t, lang } = useI18n(), run = [...TICKER, ...TICKER];
+  return <div className="ticker" dir="ltr" aria-hidden="true"><div className="ticker-run" key={lang}>{run.map((n, k) => <span key={k}><bdi>{t(`jokes.${n}`)}</bdi><i>✳</i></span>)}</div></div>;
+}
+/** Marks the second half of the headline. */
+const Headline = ({ text }: { text: string }) => { const m = text.match(/^(.+?[.।。，])\s*(.+)$/); return m ? <>{m[1]} <mark>{m[2]}</mark></> : <>{text}</>; };
 const Glyph = ({ id }: { id: AlgorithmId }) => <svg viewBox="0 0 120 60" aria-hidden="true">{{
   fourier: <path d="M0 30C10 2 20 2 30 30S50 58 60 30 80 2 90 30s20 28 30 0" />,
   entropy: <path d="M8 60V40M23 60V12M38 60V30M53 60V52M68 60V6M83 60V34M98 60V46M113 60V22" strokeWidth={9} />,
@@ -50,10 +59,10 @@ export function App() {
     <header><div className="wide">{link('home', 'Trust Me, It’s Math', 'logo')}<nav>{link('algorithms', t('ui.navAlgorithms'))}{link('about', t('ui.navAbout'))}</nav></div>
       <nav className="langs" dir="ltr" aria-label={t('ui.language')}><div className="wide">{LANG_IDS.map(l => <a key={l} href={href(l, shown)} lang={l} hrefLang={l} data-lang={l} aria-current={lang === l || undefined} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (EMBED) setLang(l); else go(shown, l); }}>{LANGS[l]}</a>)}</div></nav></header>
     <div className="page">
-      {shown === 'home' && <main><div className="hero"><div className="wide"><div className="intro"><h1 tabIndex={-1}>{t('ui.heroTitle')}</h1><p className="lead">{t('ui.heroSub')}</p></div><BirthInput draft={draft} setDraft={setDraft} onSubmit={run} onExample={() => example(draft.algo)} /><Sample /></div></div>{catalog}</main>}
+      {shown === 'home' && <main><div className="hero"><div className="wide"><div className="intro"><p className="kicker">{t('ui.footer')}</p><h1 tabIndex={-1}><Headline text={t('ui.heroTitle')} /></h1><p className="lead">{t('ui.heroSub')}</p></div><BirthInput draft={draft} setDraft={setDraft} onSubmit={run} onExample={() => example(draft.algo)} /><Sample /></div></div><Ticker />{catalog}</main>}
       {shown === 'algorithms' && <main><h1 className="sr" tabIndex={-1}>{t('ui.navAlgorithms')}</h1>{catalog}</main>}
       {shown === 'about' && <main className="wide about"><h1 tabIndex={-1}>{t('ui.aboutTitle')}</h1><p className="lead">{t('about.p1')}</p><p>{t('about.p2')}</p><p>{t('about.p3')}</p><h2>{t('about.h4')}</h2><p>{t('about.p4')}</p><h2>{t('about.h5')}</h2><p>{t('about.p5')}</p></main>}
-      {shown === 'result' && (res ? <ResultCard input={res.input} r={res.r} id={id} setId={setId} p={res.p} setP={setP} onReset={reset} isExample={isEx} friend={friend} setFriend={setFriend} /> : <main className="wide" aria-busy="true" />)}
+      {shown === 'result' && (res ? <ResultCard input={res.input} r={res.r} id={id} setId={setId} p={res.p} setP={setP} onReset={reset} friend={friend} setFriend={setFriend} /> : <main className="wide" aria-busy="true" />)}
     </div>
     <footer><div className="wide"><p className="big">{t('ui.footer2')}</p><p><b>{t('ui.disclaimer')}.</b> {t('ui.tagline')}</p></div></footer>
   </I18nContext.Provider>;
