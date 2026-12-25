@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Trust Me, It’s Math: আসল গণিত। আপনার সম্পর্কে কাল্পনিক সিদ্ধান্ত।</title>
+<meta name="description" content="মহাবিশ্ব এলোমেলো। চলুন, বাড়াবাড়ি রকমের বিশ্লেষণ করি। প্রতিটি সংখ্যা সঠিক। প্রতিটি সিদ্ধান্ত বানানো। আপনার তারিখ এই পাতার বাইরে যায় না। কিছুই পাঠানো বা সংরক্ষণ করা হয় না।">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/trust-me-its-math/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F7F6F1">
+<meta property="og:title" content="Trust Me, It’s Math: আসল গণিত। আপনার সম্পর্কে কাল্পনিক সিদ্ধান্ত।">
+<meta property="og:description" content="মহাবিশ্ব এলোমেলো। চলুন, বাড়াবাড়ি রকমের বিশ্লেষণ করি।">
+<meta property="og:type" content="website">
+  <script type="module" crossorigin src="/trust-me-its-math/assets/index-C-u_eEl_.js"></script>
+  <link rel="stylesheet" crossorigin href="/trust-me-its-math/assets/index-BlW2voLR.css">
+<link rel="canonical" href="https://elenaku.github.io/trust-me-its-math/bn/">
+<meta property="og:url" content="https://elenaku.github.io/trust-me-its-math/bn/">
+<link rel="alternate" hreflang="en" href="https://elenaku.github.io/trust-me-its-math/en/">
+<link rel="alternate" hreflang="zh" href="https://elenaku.github.io/trust-me-its-math/zh/">
+<link rel="alternate" hreflang="hi" href="https://elenaku.github.io/trust-me-its-math/hi/">
+<link rel="alternate" hreflang="es" href="https://elenaku.github.io/trust-me-its-math/es/">
+<link rel="alternate" hreflang="ar" href="https://elenaku.github.io/trust-me-its-math/ar/">
+<link rel="alternate" hreflang="fr" href="https://elenaku.github.io/trust-me-its-math/fr/">
+<link rel="alternate" hreflang="bn" href="https://elenaku.github.io/trust-me-its-math/bn/">
+<link rel="alternate" hreflang="pt" href="https://elenaku.github.io/trust-me-its-math/pt/">
+<link rel="alternate" hreflang="ru" href="https://elenaku.github.io/trust-me-its-math/ru/">
+<link rel="alternate" hreflang="id" href="https://elenaku.github.io/trust-me-its-math/id/">
+<link rel="alternate" hreflang="x-default" href="https://elenaku.github.io/trust-me-its-math/">
+</head>
+<body>
+<div id="root"><div class="wide"><p><a href="/trust-me-its-math/bn/">Trust Me, It’s Math</a> <a href="/trust-me-its-math/bn/algorithms/">অ্যালগরিদম</a> <a href="/trust-me-its-math/bn/about/">কীভাবে কাজ করে</a></p><p><a href="/trust-me-its-math/en/">English</a> <a href="/trust-me-its-math/zh/">中文</a> <a href="/trust-me-its-math/hi/">हिन्दी</a> <a href="/trust-me-its-math/es/">Español</a> <a href="/trust-me-its-math/ar/">العربية</a> <a href="/trust-me-its-math/fr/">Français</a> <a href="/trust-me-its-math/bn/">বাংলা</a> <a href="/trust-me-its-math/pt/">Português</a> <a href="/trust-me-its-math/ru/">Русский</a> <a href="/trust-me-its-math/id/">Bahasa Indonesia</a></p><h1>মহাবিশ্ব এলোমেলো। চলুন, বাড়াবাড়ি রকমের বিশ্লেষণ করি।</h1><p>আসল গণিত। আপনার সম্পর্কে কাল্পনিক সিদ্ধান্ত।</p><h2>FFT ব্যক্তিত্ব বর্ণালি</h2><p>আপনার তারিখের আটটি অঙ্ককে তরঙ্গে ভাগ করে। তারিখ লেখা হয় DDMMYYYY আকারে, আর তার অঙ্কগুলো হয় সংকেত x। রেডিক্স-2 FFT আটটি জটিল সহগ দেয়। X[0] হলো অঙ্কগুলোর যোগফল (DC)। সবচেয়ে শক্তিশালী হারমোনিক খোঁজা হয় k = 1…4-এর মধ্যে, কারণ বাকিগুলো তাদের প্রতিবিম্ব। ফিল্টার min(k, N − k) > c সহগগুলো শূন্য করে, আর বিপরীত রূপান্তর মান ও ফেজ দুটোই ব্যবহার করে।</p><h2>বিশৃঙ্খলা সূচক</h2><p>আপনার অঙ্কের বৈচিত্র্য বিটে মাপে। প্রতিটি অঙ্ক d-এর জন্য আটটির মধ্যে তার অংশ p(d) নেওয়া হয়। আটটি একই অঙ্ক দেয় 0 বিট, আটটি ভিন্ন অঙ্ক দেয় log₂ 8 = 3 বিট, যা সর্বোচ্চ। সূচক হলো সেই সর্বোচ্চের অংশ। কৌতুকের সীমা 35% ও 75% আমাদের ঠিক করা, পরিসংখ্যানের মান নয়।</p><h2>সুখের দিকে গ্রেডিয়েন্ট ডিসেন্ট</h2><p>একটি বিন্দুকে আপনার গড় অঙ্কের দিকে গড়িয়ে দেয়। লক্ষ্য a হলো গড় অঙ্ককে 9 দিয়ে ভাগ করা মান। z₀ = 0.5 থেকে শুরু করে গ্রেডিয়েন্ট 2(z − a)-এর বিপরীতে 20 ধাপ নেওয়া হয়। সর্বনিম্ন বিন্দু থেকে দূরত্ব প্রতিবার (1 − 2η) দিয়ে গুণ হয়। এই ফাংশনের একটিই সর্বনিম্ন বিন্দু, তাই স্থানীয়টিই বৈশ্বিক।</p><h2>মন্টে কার্লো সিমুলেটর</h2><p>হাজার হাজার ঘটনা বানায় যা ঘটবে না। সিড হলো তারিখের 32-বিট FNV-1a হ্যাশ, যাকে Mulberry32 [0, 1)-এর সুষম সংখ্যায় বদলায়। প্রতিটি সংখ্যা একটি অর্ধ-খোলা ব্যবধিতে পড়ে। একই তারিখ ও একই সংখ্যা সব সময় একই ফল দেয়।</p><h2>SHA-256 ব্যক্তিত্বের ছাপ</h2><p>তারিখ ও নামকে 64টি রঙিন ঘরে বদলে দেয়। নিচের লেখাটি UTF-8-এ বদলে ব্রাউজারের SHA-256 দিয়ে হ্যাশ করা হয়। আগে নামের দুই পাশের ফাঁকা জায়গা বাদ যায় এবং Unicode NFC স্বাভাবিকীকরণ হয়। 64টি hex অঙ্কের প্রতিটি 16টি রঙের একটি বেছে নেয়, সারি ধরে ধরে।</p></div></div>
+</body>
+</html>

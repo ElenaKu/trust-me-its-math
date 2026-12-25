@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>अपने बारे में कुछ न जानने के पाँच गंभीर तरीके | Trust Me, It’s Math</title>
+<meta name="description" content="FFT व्यक्तित्व स्पेक्ट्रम, अराजकता सूचकांक, खुशी की ओर ग्रेडिएंट डिसेंट, मोंटे कार्लो भविष्यवक्ता, SHA-256 व्यक्तित्व छाप. हर संख्या सही निकाली गई है। हर निष्कर्ष मनगढ़ंत है।">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/trust-me-its-math/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F7F6F1">
+<meta property="og:title" content="अपने बारे में कुछ न जानने के पाँच गंभीर तरीके | Trust Me, It’s Math">
+<meta property="og:description" content="ब्रह्मांड बेतरतीब है। चलिए, ज़रूरत से ज़्यादा विश्लेषण करें।">
+<meta property="og:type" content="website">
+  <script type="module" crossorigin src="/trust-me-its-math/assets/index-C-u_eEl_.js"></script>
+  <link rel="stylesheet" crossorigin href="/trust-me-its-math/assets/index-BlW2voLR.css">
+<link rel="canonical" href="https://elenaku.github.io/trust-me-its-math/hi/algorithms/">
+<meta property="og:url" content="https://elenaku.github.io/trust-me-its-math/hi/algorithms/">
+<link rel="alternate" hreflang="en" href="https://elenaku.github.io/trust-me-its-math/en/algorithms/">
+<link rel="alternate" hreflang="zh" href="https://elenaku.github.io/trust-me-its-math/zh/algorithms/">
+<link rel="alternate" hreflang="hi" href="https://elenaku.github.io/trust-me-its-math/hi/algorithms/">
+<link rel="alternate" hreflang="es" href="https://elenaku.github.io/trust-me-its-math/es/algorithms/">
+<link rel="alternate" hreflang="ar" href="https://elenaku.github.io/trust-me-its-math/ar/algorithms/">
+<link rel="alternate" hreflang="fr" href="https://elenaku.github.io/trust-me-its-math/fr/algorithms/">
+<link rel="alternate" hreflang="bn" href="https://elenaku.github.io/trust-me-its-math/bn/algorithms/">
+<link rel="alternate" hreflang="pt" href="https://elenaku.github.io/trust-me-its-math/pt/algorithms/">
+<link rel="alternate" hreflang="ru" href="https://elenaku.github.io/trust-me-its-math/ru/algorithms/">
+<link rel="alternate" hreflang="id" href="https://elenaku.github.io/trust-me-its-math/id/algorithms/">
+<link rel="alternate" hreflang="x-default" href="https://elenaku.github.io/trust-me-its-math/en/algorithms/">
+</head>
+<body>
+<div id="root"><div class="wide"><p><a href="/trust-me-its-math/hi/">Trust Me, It’s Math</a> <a href="/trust-me-its-math/hi/algorithms/">एल्गोरिदम</a> <a href="/trust-me-its-math/hi/about/">यह कैसे काम करता है</a></p><p><a href="/trust-me-its-math/en/">English</a> <a href="/trust-me-its-math/zh/">中文</a> <a href="/trust-me-its-math/hi/">हिन्दी</a> <a href="/trust-me-its-math/es/">Español</a> <a href="/trust-me-its-math/ar/">العربية</a> <a href="/trust-me-its-math/fr/">Français</a> <a href="/trust-me-its-math/bn/">বাংলা</a> <a href="/trust-me-its-math/pt/">Português</a> <a href="/trust-me-its-math/ru/">Русский</a> <a href="/trust-me-its-math/id/">Bahasa Indonesia</a></p><h1>अपने बारे में कुछ न जानने के पाँच गंभीर तरीके</h1><h2>FFT व्यक्तित्व स्पेक्ट्रम</h2><p>आपकी तारीख के आठ अंकों को तरंगों में बाँटता है। तारीख DDMMYYYY रूप में लिखी जाती है और उसके अंक सिग्नल x बनते हैं। रेडिक्स-2 FFT आठ सम्मिश्र गुणांक देता है। X[0] अंकों का योग (DC) है। सबसे मज़बूत हार्मोनिक k = 1…4 में खोजा जाता है, क्योंकि बाकी उनके प्रतिबिंब हैं। फ़िल्टर min(k, N − k) > c वाले गुणांक शून्य करता है, और उलटा रूपांतरण परिमाण और फ़ेज़ दोनों लेता है।</p><h2>अराजकता सूचकांक</h2><p>आपके अंकों की विविधता को बिट में मापता है। हर अंक d के लिए आठ में उसका हिस्सा p(d) लिया जाता है। आठ समान अंक 0 बिट देते हैं, आठ अलग अंक log₂ 8 = 3 बिट, जो अधिकतम है। सूचकांक उसी अधिकतम का हिस्सा है। चुटकुलों की सीमाएँ 35% और 75% हमने तय की हैं, ये सांख्यिकीय मानक नहीं हैं।</p><h2>खुशी की ओर ग्रेडिएंट डिसेंट</h2><p>एक बिंदु को आपके औसत अंक की ओर लुढ़काता है। लक्ष्य a औसत अंक को 9 से भाग देने पर मिलता है। z₀ = 0.5 से शुरू करके ग्रेडिएंट 2(z − a) के विपरीत 20 कदम लिए जाते हैं। न्यूनतम से दूरी हर बार (1 − 2η) से गुणा होती है। इस फलन का एक ही न्यूनतम है, इसलिए स्थानीय न्यूनतम ही वैश्विक न्यूनतम है।</p><h2>मोंटे कार्लो भविष्यवक्ता</h2><p>हज़ारों ऐसी घटनाएँ रचता है जो होंगी नहीं। सीड तारीख का 32-बिट FNV-1a हैश है, जिसे Mulberry32 [0, 1) की एकसमान संख्याओं में बदलता है। हर संख्या एक अर्ध-खुले अंतराल में गिरती है। वही तारीख और वही संख्या हमेशा वही नतीजा देती है।</p><h2>SHA-256 व्यक्तित्व छाप</h2><p>तारीख और नाम को 64 रंगीन खानों में बदलता है। नीचे का टेक्स्ट UTF-8 में बदलकर ब्राउज़र के SHA-256 से हैश किया जाता है। पहले नाम के किनारों की खाली जगह हटती है और Unicode NFC सामान्यीकरण होता है। 64 hex अंकों में से हर एक 16 में से एक रंग चुनता है, पंक्ति दर पंक्ति।</p></div></div>
+</body>
+</html>

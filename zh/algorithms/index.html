@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>五种严肃的方法，让你对自己一无所知 | Trust Me, It’s Math</title>
+<meta name="description" content="FFT 性格频谱, 混乱指数, 通往幸福的梯度下降, 蒙特卡洛神谕, SHA-256 灵魂指纹. 每个数字都算得对，每个结论都是编的。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/trust-me-its-math/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F7F6F1">
+<meta property="og:title" content="五种严肃的方法，让你对自己一无所知 | Trust Me, It’s Math">
+<meta property="og:description" content="宇宙是随机的，让我们过度分析它。">
+<meta property="og:type" content="website">
+  <script type="module" crossorigin src="/trust-me-its-math/assets/index-C-u_eEl_.js"></script>
+  <link rel="stylesheet" crossorigin href="/trust-me-its-math/assets/index-BlW2voLR.css">
+<link rel="canonical" href="https://elenaku.github.io/trust-me-its-math/zh/algorithms/">
+<meta property="og:url" content="https://elenaku.github.io/trust-me-its-math/zh/algorithms/">
+<link rel="alternate" hreflang="en" href="https://elenaku.github.io/trust-me-its-math/en/algorithms/">
+<link rel="alternate" hreflang="zh" href="https://elenaku.github.io/trust-me-its-math/zh/algorithms/">
+<link rel="alternate" hreflang="hi" href="https://elenaku.github.io/trust-me-its-math/hi/algorithms/">
+<link rel="alternate" hreflang="es" href="https://elenaku.github.io/trust-me-its-math/es/algorithms/">
+<link rel="alternate" hreflang="ar" href="https://elenaku.github.io/trust-me-its-math/ar/algorithms/">
+<link rel="alternate" hreflang="fr" href="https://elenaku.github.io/trust-me-its-math/fr/algorithms/">
+<link rel="alternate" hreflang="bn" href="https://elenaku.github.io/trust-me-its-math/bn/algorithms/">
+<link rel="alternate" hreflang="pt" href="https://elenaku.github.io/trust-me-its-math/pt/algorithms/">
+<link rel="alternate" hreflang="ru" href="https://elenaku.github.io/trust-me-its-math/ru/algorithms/">
+<link rel="alternate" hreflang="id" href="https://elenaku.github.io/trust-me-its-math/id/algorithms/">
+<link rel="alternate" hreflang="x-default" href="https://elenaku.github.io/trust-me-its-math/en/algorithms/">
+</head>
+<body>
+<div id="root"><div class="wide"><p><a href="/trust-me-its-math/zh/">Trust Me, It’s Math</a> <a href="/trust-me-its-math/zh/algorithms/">算法</a> <a href="/trust-me-its-math/zh/about/">工作原理</a></p><p><a href="/trust-me-its-math/en/">English</a> <a href="/trust-me-its-math/zh/">中文</a> <a href="/trust-me-its-math/hi/">हिन्दी</a> <a href="/trust-me-its-math/es/">Español</a> <a href="/trust-me-its-math/ar/">العربية</a> <a href="/trust-me-its-math/fr/">Français</a> <a href="/trust-me-its-math/bn/">বাংলা</a> <a href="/trust-me-its-math/pt/">Português</a> <a href="/trust-me-its-math/ru/">Русский</a> <a href="/trust-me-its-math/id/">Bahasa Indonesia</a></p><h1>五种严肃的方法，让你对自己一无所知</h1><h2>FFT 性格频谱</h2><p>把你日期中的八个数字拆成波。 日期写成 DDMMYYYY，各位数字构成信号 x。基 2 FFT 得到八个复系数。X[0] 是数字之和（直流分量）。最强谐波只在 k = 1…4 中寻找，因为其余的是它们的镜像。滤波器把 min(k, N − k) > c 的系数置零，逆变换同时使用幅值和相位。</p><h2>混乱指数</h2><p>用比特衡量你的数字有多丰富。 对每个数字 d，取它在八位中的占比 p(d)。八个相同的数字得 0 比特，八个不同的数字得 log₂ 8 = 3 比特，即最大值。指数是占最大值的比例。笑话的分界 35% 和 75% 是我们自己定的，不是统计标准。</p><h2>通往幸福的梯度下降</h2><p>让一个点滚向你的平均数字。 目标 a 是平均数字除以 9。从 z₀ = 0.5 出发，沿梯度 2(z − a) 的反方向走 20 步。每一步到最小值的距离都乘以 (1 − 2η)。这个函数只有一个最小值，所以局部最小值也是全局最小值。</p><h2>蒙特卡洛神谕</h2><p>模拟成千上万件不会发生的事。 种子是日期的 32 位 FNV-1a 哈希，Mulberry32 把它变成 [0, 1) 内的均匀随机数。每个数落入一个半开区间。相同的日期和数量总是得到相同的结果。</p><h2>SHA-256 灵魂指纹</h2><p>把日期和名字变成 64 个彩色方块。 下面的文本以 UTF-8 编码，再用浏览器的 SHA-256 计算哈希。名字会先去掉首尾空格并做 Unicode NFC 规范化。64 个十六进制数字各自从 16 种颜色中选一种，逐行填充。</p></div></div>
+</body>
+</html>

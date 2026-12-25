@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elenaku.github.io/trust-me-its-math/sitemap.xml
